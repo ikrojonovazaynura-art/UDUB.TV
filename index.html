@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDUB TV</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b0f2a;
+    color: white;
+}
+
+header {
+    background: #11163a;
+    padding: 15px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #4da6ff;
+}
+
+.container {
+    padding: 20px;
+}
+
+.video-card {
+    background: #151a4a;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.video-card h3 {
+    margin: 10px 0;
+}
+
+iframe, video {
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+}
+
+button {
+    background: #4da6ff;
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 8px;
+    border: none;
+}
+</style>
+
+</head>
+<body>
+
+<header>UDUB TV 🎬</header>
+
+<div class="container">
+
+<h2>Video qo‘shish</h2>
+
+<input type="text" id="title" placeholder="Video nomi">
+<input type="text" id="link" placeholder="Video link (YouTube yoki MP4)">
+<textarea id="desc" placeholder="Tavsif"></textarea>
+
+<button onclick="addVideo()">Qo‘shish</button>
+
+<hr>
+
+<div id="videos"></div>
+
+</div>
+
+<script>
+function addVideo() {
+    let title = document.getElementById("title").value;
+    let link = document.getElementById("link").value;
+    let desc = document.getElementById("desc").value;
+
+    let videoHTML = "";
+
+   if(link.includes("youtube.com") || link.includes("youtu.be")) {
+    let videoId = "";
+    if(link.includes("youtube.com")) {
+        videoId = new URL(link).searchParams.get("v");
+    } else if(link.includes("youtu.be")) {
+        videoId = link.split("/").pop();
+    }
+    videoHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>`;
+} else {
+        videoHTML = `<video controls src="${link}"></video>`;
+    }
+
+    let card = `
+    <div class="video-card">
+        ${videoHTML}
+        <h3>${title}</h3>
+        <p>${desc}</p>
+    </div>
+    `;
+
+    document.getElementById("videos").innerHTML += card;
+}
+</script>
+
+</body>
+</html>
